@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from "react";
 export type Servicio = {
   id: string;
   titulo: string;
+  /** Nombre corto para la pestaña. El título completo sigue en el panel. */
+  etiqueta?: string;
   subtitulo: string;
   descripcion: string;
   indicaciones: string[];
@@ -70,11 +72,17 @@ export default function ServiciosPestanas({ servicios }: { servicios: Servicio[]
 
       <nav
         aria-label="Servicios"
-        className="bg-white sticky top-28 z-40 border-b-2 border-[#d7c874]/40 shadow-sm"
+        // Fija a partir de tableta. En teléfono las siete ocupan tres filas y
+        // dejarla fija se comería un tercio de la pantalla mientras se lee; allí
+        // se ve completa al llegar y luego se va, que es para lo que están el
+        // anterior y el siguiente del pie.
+        className="bg-white static sm:sticky sm:top-28 z-40 border-b-2 border-[#d7c874]/40 shadow-sm"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div role="tablist" className="flex gap-2 overflow-x-auto py-3 scrollbar-hide">
-            {servicios.map((s) => {
+          {/* Envuelven en varias filas en vez de salirse de la pantalla: las
+              siete se ven completas sin arrastrar nada de lado. */}
+          <div role="tablist" className="flex flex-wrap justify-center gap-2 py-3">
+            {servicios.map((s, i) => {
               const esActivo = s.id === activo;
               return (
                 <button
@@ -85,13 +93,15 @@ export default function ServiciosPestanas({ servicios }: { servicios: Servicio[]
                   aria-selected={esActivo}
                   aria-controls={s.id}
                   onClick={() => abrir(s.id)}
-                  className={`whitespace-nowrap rounded-full border-2 px-4 py-2 text-sm font-bold transition-colors ${
+                  // Escalonado: cada pestaña entra un poco después que la anterior.
+                  style={{ animationDelay: `${0.05 + i * 0.08}s` }}
+                  className={`pestana-aladino whitespace-nowrap rounded-full border-2 px-3 py-1.5 text-xs font-bold transition-colors sm:px-4 sm:py-2 sm:text-sm ${
                     esActivo
                       ? "border-[#2e3f8a] bg-[#2e3f8a] text-white"
                       : "border-[#d7c874]/50 bg-white text-[#2e3f8a] hover:border-[#d7c874] hover:bg-[#fffbeb]"
                   }`}
                 >
-                  {s.titulo}
+                  {s.etiqueta ?? s.titulo}
                 </button>
               );
             })}

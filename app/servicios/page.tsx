@@ -14,6 +14,7 @@ const servicios: Servicio[] = [
     id: "esclerales",
     imagenes: ["/servicios/escleral-adaptado.jpg"],
     titulo: "Lentes Esclerales",
+    etiqueta: "Esclerales",
     subtitulo: "El estándar de oro en contactología de alta complejidad",
     descripcion: `Los lentes esclerales son lentes de contacto rígidos de gran diámetro que descansan completamente sobre la esclerótica (la parte blanca del ojo), creando un espacio entre el lente y la córnea que se llena de solución salina.
 
@@ -34,6 +35,7 @@ Este diseño único ofrece ventajas extraordinarias para casos complejos: la có
     id: "orthokeratologia",
     imagenes: ["/servicios/orthok-comparativa.jpg", "/servicios/orthok-diana.jpg"],
     titulo: "Ortoqueratología · Control de Miopía",
+    etiqueta: "Ortoqueratología",
     subtitulo: "Lentes nocturnos que corrigen la miopía mientras duerme — sin gafas ni lentes durante el día",
     descripcion: `La ortoqueratología (Ortho-K) utiliza lentes de contacto rígidos gas-permeables de geometría inversa, diseñados para usarse exclusivamente durante el sueño. Mientras el paciente duerme, el lente remodela de forma suave y controlada el epitelio corneal central: aplana la zona óptica y genera una zona periférica de tratamiento. Al retirar el lente en la mañana, la córnea mantiene temporalmente esa nueva forma y el paciente puede ver con claridad durante todo el día sin necesidad de gafas ni lentes de contacto blandos.
 
@@ -64,6 +66,7 @@ El mecanismo principal es la inducción de un desenfoque miópico periférico re
       "/servicios/rgp-borde-limbo.jpg",
     ],
     titulo: "Lentes RGP e Híbridos",
+    etiqueta: "RGP e Híbridos",
     subtitulo: "Óptica superior para casos de complejidad media",
     descripcion: `Los lentes de gas permeable rígido (RGP) son la tecnología de referencia para corrección de astigmatismo irregular. Gracias a su rigidez, crean una superficie de refracción perfectamente esférica sobre la córnea, compensando las irregularidades naturales.
 
@@ -83,6 +86,7 @@ Los lentes híbridos combinan un centro rígido (para óptica máxima) con una f
     id: "post-quirurgico",
     imagenes: ["/servicios/post-quirurgico-cicatrices.jpg", "/servicios/post-quirurgico-escleral.jpg"],
     titulo: "Adaptación Post-Quirúrgica",
+    etiqueta: "Post-Quirúrgico",
     subtitulo: "Cuando la cirugía no es el final del camino",
     descripcion: `Las cirugías refractivas (LASIK, PRK, LASEK) cambian la geometría de la córnea de manera permanente. En algunos casos, el resultado visual no es el esperado, o aparecen cambios con el tiempo que requieren corrección adicional.
 
@@ -103,6 +107,7 @@ Los implantes de lente intraocular (IOL multifocal, EDOF, tórico) también pued
     id: "ojo-seco",
     imagenes: ["/servicios/ojo-seco-tincion.jpg", "/servicios/ojo-seco-tincion-detalle.jpg"],
     titulo: "Ojo Seco Severo y Superficie Ocular",
+    etiqueta: "Ojo Seco",
     subtitulo: "Más allá de las lágrimas artificiales",
     descripcion: `El ojo seco severo es una enfermedad crónica de la superficie ocular que no se resuelve con lágrimas artificiales. Ofrecemos un protocolo integral que combina el diagnóstico preciso de la causa (deficiencia acuosa, disfunción de glándula de Meibomio, inflamación), el tratamiento específico, y cuando es apropiado, la adaptación de lentes esclerales como dispositivo terapéutico.
 
@@ -163,6 +168,7 @@ Los lentes esclerales en ojo seco actúan como una cámara de humedad permanente
       },
     ],
     titulo: "Imágenes MediView · Diagnóstico de Ojo Seco",
+    etiqueta: "MediView",
     subtitulo: "Valoración diagnóstica avanzada de superficie ocular y ojo seco",
     descripcion: `MediView es nuestra plataforma de imagen ocular de última generación que permite evaluar con precisión el estado de la superficie ocular, las glándulas de Meibomio y la película lagrimal. Es indispensable para el diagnóstico diferencial del ojo seco, la planificación de la adaptación de lentes de contacto especializados y el seguimiento del tratamiento.
 
