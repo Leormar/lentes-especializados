@@ -30,14 +30,51 @@ export const HORARIO_ASISTENTE = 'Lun–Vie · 8:00 am – 5:00 pm'
 /** A dónde van los botones de la página. Cambiar a ASISTENTE lo revierte todo. */
 const destinoPrincipal = ARIA
 
+/**
+ * La frase que le dice a Aria de qué puerta viene el paciente.
+ *
+ * El mismo WhatsApp atiende dos servicios que no se parecen: lentes de contacto
+ * aquí, prótesis ocular en protesisprolens.com. Aria muestra un menú distinto
+ * según de dónde venga, y sin esta frase tiene que adivinarlo por las palabras
+ * del mensaje. Adivina bien cuando el paciente menciona lentes, pero el botón
+ * más usado del sitio dice solo "Hola, me interesa agendar una consulta", que no
+ * sirve de pista: ahí Aria tendría que parar a preguntar antes de poder ayudar.
+ *
+ * Va en lenguaje natural y al final del mensaje, porque el paciente la ve en
+ * WhatsApp antes de enviarla y puede borrarla. Un código tipo "[LE-01]" se
+ * leería como spam.
+ *
+ * Debe coincidir con MARCA_ORIGEN.lentes en lib/origen.ts del bot.
+ */
+const MARCA_ORIGEN = 'Vengo de Lentes Especializados'
+
+/** Lo que se manda cuando el botón no trae texto propio. */
+const MENSAJE_POR_DEFECTO = 'Hola'
+
+function conMarca(mensaje: string): string {
+  const limpio = mensaje.trim()
+  const puntuado = /[.!?]$/.test(limpio) ? limpio : `${limpio}.`
+  return `${puntuado} ${MARCA_ORIGEN}.`
+}
+
 function enlace(destino: { numero: string }, mensaje?: string): string {
   const base = `https://wa.me/${destino.numero}`
   return mensaje ? `${base}?text=${encodeURIComponent(mensaje)}` : base
 }
 
-/** Enlace del botón principal. Hoy va a Aria. */
+/**
+ * Enlace del botón principal. Hoy va a Aria.
+ *
+ * Siempre lleva texto, incluso cuando quien llama no pasa ninguno: un enlace sin
+ * texto deja al paciente frente a una conversación en blanco y a Aria sin saber
+ * qué servicio busca.
+ */
 export function enlaceWhatsApp(mensaje?: string): string {
-  return enlace(destinoPrincipal, mensaje)
+  const texto = mensaje?.trim() || MENSAJE_POR_DEFECTO
+  return enlace(
+    destinoPrincipal,
+    destinoPrincipal === ARIA ? conMarca(texto) : texto,
+  )
 }
 
 /** Enlace explícito a la asistente humana, para quien la pida. */
