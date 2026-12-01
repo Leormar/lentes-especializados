@@ -86,3 +86,39 @@ h1, h2, h3, .font-display {
 .btn-shine:active {
   transform: translateY(0) scale(0.97);
 }
+
+/* ══ Pestañas de servicios — entrada y salto Aladino ══════════════ */
+/* Mismo rebote con rotación que los badges y las pestañas del menú,
+   con nombre propio para no depender del <style> del Navbar.        */
+
+@keyframes aladino-pestana {
+  0%   { opacity: 0; transform: scale(0.55) rotate(-9deg) translateY(22px); }
+  40%  { transform: scale(1.22) rotate(5deg) translateY(-8px); }
+  62%  { transform: scale(0.91) rotate(-2deg) translateY(3px); }
+  80%  { transform: scale(1.07) rotate(1deg) translateY(-1px); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg) translateY(0); }
+}
+
+@keyframes salto-pestana {
+  0%   { transform: translateY(0) scale(1) rotate(0deg); }
+  30%  { transform: translateY(-6px) scale(1.1) rotate(-2deg); }
+  55%  { transform: translateY(2px) scale(0.96) rotate(0.8deg); }
+  78%  { transform: translateY(-2px) scale(1.03) rotate(-0.3deg); }
+  100% { transform: translateY(0) scale(1) rotate(0deg); }
+}
+
+.pestana-aladino {
+  animation: aladino-pestana 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.pestana-aladino:hover {
+  animation: salto-pestana 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Quien tiene configurado "menos movimiento" en su sistema no lo recibe:
+   son pacientes, y algunos con vértigo o fotofobia. */
+@media (prefers-reduced-motion: reduce) {
+  .pestana-aladino,
+  .pestana-aladino:hover {
+    animation: none;
+  }
+}
